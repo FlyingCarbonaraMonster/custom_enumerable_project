@@ -9,6 +9,16 @@ module Enumerable
       index += 1
     end
   end
+
+  def my_select
+    return to_enum(:my_select) unless block_given?
+
+    selected = []
+    self.my_each do |elem|
+      selected << elem if yield(elem)
+    end
+    selected
+  end
 end
 
 # You will first have to define my_each
