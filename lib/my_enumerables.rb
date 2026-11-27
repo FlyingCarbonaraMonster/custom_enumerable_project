@@ -19,6 +19,19 @@ module Enumerable
     end
     selected
   end
+
+  def my_all?(*args)
+    self.my_each do |elem|
+      if !args.empty?
+        return false unless args[0] === elem
+      elsif block_given?
+        return false if !yield(elem)
+      else  
+        return false unless elem
+      end
+    end
+    true
+  end
 end
 
 # You will first have to define my_each
