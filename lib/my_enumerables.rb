@@ -72,6 +72,16 @@ module Enumerable
     end
     counter
   end
+
+  def my_map
+    return to_enum(:my_map) unless block_given?
+
+    result = []
+    self.my_each do |elem|
+      result << yield(elem)
+    end
+    result
+  end
 end
 
 # You will first have to define my_each
