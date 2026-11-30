@@ -82,6 +82,39 @@ module Enumerable
     end
     result
   end
+
+  def my_inject(*args)
+    acc = 0
+    starting_index = 0
+    symbol = 0
+    if block_given?
+      if args.empty?
+        acc = self[0]
+        starting_index = 1
+      elsif args.length == 1
+        acc = args[0]
+      end
+    else
+      if args.length == 1
+        symbol = args[0]
+        acc = self[0]
+        starting_index = 1
+      elsif args.length == 2
+        acc = args[0]
+        symbol = args[1]
+      end
+    end
+    self.my_each_with_index do |elem, index|
+      next if index < starting_index
+
+      if block_given?
+        acc = yield(acc, elem)
+      else
+        acc = acc.send(symbol, elem)
+      end
+    end
+    acc
+  end
 end
 
 # You will first have to define my_each
