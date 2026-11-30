@@ -58,6 +58,20 @@ module Enumerable
     end
     false
   end
+
+  def my_count(*args)
+    counter = 0
+    self.my_each do |elem|
+      if !args.empty?
+        counter += 1 if args[0] == elem
+      elsif block_given?
+        counter += 1 if yield(elem)
+      else
+        counter += 1
+      end
+    end
+    counter
+  end
 end
 
 # You will first have to define my_each
